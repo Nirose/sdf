@@ -26,6 +26,7 @@ try:
     # INTERVAL = int(os.environ['INTERVAL'])
     DEPLOYED = int(os.environ["DEPLOYED"])
     BOT = os.environ["BOT"]
+    DCU = os.environ["DCU"]
     CHATID = os.environ["CHATID"]
     # PUBOLD = os.environ['PUBOLD']
     UD_CS = os.environ["UD_CS"]
@@ -282,6 +283,32 @@ class Udemy:
         except Exception as e:
             print("Telegram Post Exception logged", e)
 
+    def sendDC(self, url: str, title: str, img: str) -> None:
+        data = {
+            "embeds": [
+                {
+                    "title": title,
+                    "url": url,
+                    "color": 0xA435F0,  # Udemy purple (hex: #A435F0)
+                    "image": {"url": img},
+                }
+            ]
+        }
+
+        try:
+            response = self.session.post(DCU, json=data, timeout=10)
+            if response.status_code == 429:
+                retry_after = response.json().get("retry_after", 1.5)
+                logging.warning("Discord rate-limited. Retrying after %.2fs", retry_after)
+                time.sleep(retry_after)
+                self.session.post(DCU, json=data, timeout=10)
+            elif response.status_code >= 400:
+                logging.error(
+                    "Discord webhook failed [%d]: %s", response.status_code, response.text
+                )
+        except Exception as e:
+            logging.error("Discord Post Exception logged: %s", e)
+
     # Add to DB without creating html or xml pages
     def addNew(self, url: str, source: str):
         # get course details for the current url
@@ -308,8 +335,10 @@ class Udemy:
             # print(data)
             self.addtoDB(data)
 
-            telink = f"https://trk.udemy.com/c/6563906/3301956/39854?u={quote(details['link'])}&subId1=telegram"
-            self.sendTG(telink, newtitle, details["image"])
+            tlink = f"https://trk.udemy.com/c/6563906/3301956/39854?u={quote(details['link'])}&subId1=telegram"
+            dlink = f"https://trk.udemy.com/c/6563906/3301956/39854?u={quote(details['link'])}&subId1=discord"
+            self.sendTG(tlink, newtitle, details["image"])
+            self.sendDC(dlink, newtitle, details["image"])
 
     def checkAdd(self, url: str, source: str):
         if self.unique(url):

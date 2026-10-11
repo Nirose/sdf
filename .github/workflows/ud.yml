@@ -11,6 +11,7 @@ env: # Or as an environment variable
   DB_URL: ${{ secrets.DB_URL }}
   CHATID: ${{ secrets.CHATID }}
   BOT: ${{ secrets.BOT }}
+  DCU: ${{ secrets.DCU }}
   DEPLOYED: ${{ secrets.DEPLOYED}}
   DEBUG: ${{ secrets.DEBUG}}
   UD_IH: ${{ secrets.UD_IH }}
