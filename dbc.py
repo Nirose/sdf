@@ -28,12 +28,17 @@ def connect_pool(
     timeout: float = 10.0,) -> ConnectionPool:
     url = get_db_url()
     try:
-        pool = ConnectionPool(
+        return ConnectionPool(
             min_size=min,
             max_size=max,
             conninfo=url,
+            timeout=timeout,
+            open=True,
+            kwargs={
+                "autocommit":True,
+                "prepare_threshold": None,
+            },
         )
-        return pool
     except (Exception, psycopg.DatabaseError) as error:
         print("PostgreSQL pool connection error: ", error)
         logging.critical("Failed to initialize PostgreSQL ConnectionPool: %s", error)
