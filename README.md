@@ -1,3 +1,3 @@
 ## The Good Stuff!
 
-Gather around folks
+Gather around folks, It's time for festivities.

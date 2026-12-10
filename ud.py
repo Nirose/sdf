@@ -615,9 +615,9 @@ if __name__ == "__main__":
             logging.error("FG website has failed", e)
     else:
         try:
-            ud.fg()
+            ud.fc()
         except Exception as e:
-            logging.error("ICQ website has failed", e)
+            logging.error("FWC website has failed", e)
 
     # print(ud.foundcourses)
     ud.newcourses = ud.foundcourses.difference(ud.oldcourses)
