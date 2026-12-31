@@ -180,7 +180,6 @@ class Udemy:
     def cleanDesc(self, title: str, des: str, img: str, link: str):
         alt = regex.sub(r"\[.*?\]", "", title)
         alt = alt.strip()
-f
         cdesc = f"<img loading='lazy' src='{img}' alt='{alt}' class='bbc_img resized'>\
         <br>\
             {des}\
