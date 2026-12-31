@@ -180,13 +180,13 @@ class Udemy:
     def cleanDesc(self, title: str, des: str, img: str, link: str):
         alt = regex.sub(r"\[.*?\]", "", title)
         alt = alt.strip()
-
+f
         cdesc = f"<img loading='lazy' src='{img}' alt='{alt}' class='bbc_img resized'>\
         <br>\
             {des}\
 <br><br>\
 <a href='#' class='bbc_link' target='_blank' rel='noopener noreferrer nofollow'><img loading='lazy' src='https://www.jucktion.com/forum/uploads/enroll-udemy.png' alt='Link to enroll in {alt}' class='bbc_img resized linker'></a><a href='https://www.jucktion.com/forum/udemy-coupon/?utm_source=forum&amp;utm_campaign=more-udemy-coupons' class='bbc_link' target='_blank' rel='noopener noreferrer nofollow'><img loading='lazy' src='https://www.jucktion.com/forum/uploads/more-udemy-coupons.png' alt='Check more free udemy coupons' class='bbc_img resized'></a>\
-<br><script>let rsdfw='{UD_AF}{quote(link)}&subId1=forum';</script>\
+<br><script>let y78fg='{UD_AF}{quote(link)}&subId1=forum';</script>\
 <br><br><br><sub>Please note: As an affiliate partner with Udemy, this post includes affiliate links. Purchasing any course through these links may earn me a commission, but please buy only if it aligns with your needs. Thanks for your support!</sub>"
 
         return cdesc
